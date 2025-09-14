@@ -1,0 +1,5 @@
+---
+export async function get({ redirect }: { redirect: (path: string) => Response }) {
+  return redirect('/login');
+}
+---
