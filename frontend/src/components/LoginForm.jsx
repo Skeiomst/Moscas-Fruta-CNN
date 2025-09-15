@@ -1,10 +1,17 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import '../styles/login.css';
+
+import {Icon} from 'react-icons-kit'
+import {eyeOff} from 'react-icons-kit/feather/eyeOff'
+import {eye} from 'react-icons-kit/feather/eye'
+
 
 export default function LoginForm() {
   const [user, setUser] = useState('');
   const [passw, setPassw] = useState('');
   const [err, setErr] = useState('');
+  const [showPassw, setShowPassw] = useState(false)
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -12,25 +19,45 @@ export default function LoginForm() {
       await axios.post('/api/login', { username: user, password: passw }, { withCredentials: true });
       window.location.href = '/dashboard';
     } catch (e) {
-      setErr('Credenciales inválidas');
+      setErr('Usuario o contraseña incorrectos');
     }
   }
 
+  const togglePasswordVisibility = () => {
+    setShowPassw(!showPassw);
+  }
+
   return (
-    <div style={{ maxWidth: 400, margin: '80px auto' }}>
-      <h2>Iniciar sesión</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>Usuario</label>
-          <input value={user} onChange={e => setUser(e.target.value)} required />
+    <div className="login-container">
+      <div className="login-box">
+        <h2>Bienvenido</h2>
+        <form onSubmit={handleSubmit}>
+          <div className="input-group">
+            <label htmlFor="username">Usuario</label>
+            <input type="text" id="username" placeholder="Ingrese su usuario" value={user} onChange={e => setUser(e.target.value)} required />
+          </div>
+          <div className="input-group">
+            <label htmlFor="password">Contraseña</label>
+            <div className="password-wrapper">
+              <input 
+                type={showPassw ? 'text' : 'password'}
+                id="password"
+                placeholder="Ingrese su contraseña"
+                value={passw}
+                onChange={(e) => setPassw(e.target.value)}
+                />
+                <span onClick={togglePasswordVisibility} className="toggle-password-icon">
+                  <Icon icon={showPassw ? eyeOff : eye} size={20} />
+                </span>
+            </div>
+          </div>
+          <button type="submit" className="login-button">Ingresar</button>
+          {err && <p style={{color:'red'}}>{err}</p>}
+        </form>
+        <div className="forgot-password">
+          <a href="#">¿Olvidó su contraseña?</a>
         </div>
-        <div>
-          <label>Contraseña</label>
-          <input type="password" value={passw} onChange={e => setPassw(e.target.value)} required />
-        </div>
-        <button type="submit">Entrar</button>
-        {err && <p style={{color:'red'}}>{err}</p>}
-      </form>
+      </div>
     </div>
   );
 }

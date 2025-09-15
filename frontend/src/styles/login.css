@@ -1,0 +1,124 @@
+/* Importa una fuente bonita (opcional) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Estilos generales para centrar el componente */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #fffff4;
+  font-family: 'Poppins', sans-serif;
+  /* border: 1px solid #000; */
+}
+
+/* La caja principal del formulario */
+.login-box {
+  background-color: #DFF6E6;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  /* border: 2px solid #000 */
+}
+
+/* Título "Bienvenido" */
+.login-box h2 {
+  margin: 0 0 24px;
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 28px;
+}
+
+/* Contenedor para cada label e input */
+.input-group {
+  margin-bottom: 10px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 2px;
+  color: #333;
+  font-size: 14px ;
+  font-weight: bold;
+}
+
+/* Campos de texto */
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #86B695;
+  border-radius: 12px;
+  font-size: 16px;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+.input-group input::placeholder {
+  color: #98b8a2;
+}
+
+/* Botón de Ingresar */
+.login-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: #86B695;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: #7aab91;
+}
+
+/* Enlace de "¿Olvidó su contraseña?" */
+.forgot-password {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.forgot-password a {
+  color: #757373;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* El input dentro del wrapper debe ocupar todo el ancho */
+.password-wrapper input {
+  width: 100%;
+}
+
+/* Estilos para el ícono de mostrar/ocultar */
+.toggle-password-icon {
+  position: absolute;
+  top: 50%;
+  right: 15px; /* Ajusta el espacio desde la derecha */
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none; /* Evita que el ícono se seleccione como texto */
+  font-size: 18px; /* Tamaño del emoji */
+  color: #888;
+}
