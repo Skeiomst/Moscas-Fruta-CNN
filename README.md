@@ -4,6 +4,13 @@ Este proyecto consiste en un sistema de conteo de moscas de la fruta utilizando 
 
 ## Instalación
 
+1. Clonar el repositorio: `git clone https://github.com/Skeiomst/Conteo-moscas-fruta.git`
+
+### Frontend
+1. Ir al directorio: `cd frontend`
+2. Instalar las dependencias: `npm install`
+3. Iniciar el servidor: `npm run dev`
+
 ## Estructura del proyecto
 ### frontend
 

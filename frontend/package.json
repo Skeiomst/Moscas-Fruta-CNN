@@ -1,0 +1,19 @@
+{
+  "name": "moscas-fruta-dashboard",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.3.1",
+    "astro": "^3.0.0",
+    "axios": "^1.4.0",
+    "chart.js": "^4.0.0",
+    "react": "^18.2.0",
+    "react-chartjs-2": "^5.0.0",
+    "react-dom": "^18.2.0",
+    "react-icons-kit": "^2.0.0"
+  }
+}
