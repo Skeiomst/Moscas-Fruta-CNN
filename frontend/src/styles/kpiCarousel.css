@@ -1,0 +1,72 @@
+.kpi-carousel-container {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  position: relative;
+}
+
+.kpi-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px;
+  scrollbar-width: none; /* Firefox */
+}
+
+.kpi-carousel::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.kpi-card {
+  min-width: 180px;
+  flex: 0 0 auto;
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+}
+
+.kpi-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.positive {
+  color: green;
+  font-weight: bold;
+}
+
+.negative {
+  color: red;
+  font-weight: bold;
+}
+
+.kpi-date {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.carousel-btn {
+  background: #fff;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 8px;
+  margin: 0 4px;
+  border-radius: 50%;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+  transition: background 0.2s ease;
+}
+
+.carousel-btn:hover {
+  background: #f0f0f0;
+}
