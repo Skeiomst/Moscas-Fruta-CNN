@@ -12,5 +12,5 @@ export default function CountChart({ data }) {
     datasets: [{ label: 'Conteo total', data: values, tension: 0.3 }]
   };
 
-  return <div style={{maxWidth:900}}><Line data={chartData} /></div>;
+  return <div style={{maxWidth:900, border:'2px solid #000'}}><Line data={chartData} /></div>;
 }

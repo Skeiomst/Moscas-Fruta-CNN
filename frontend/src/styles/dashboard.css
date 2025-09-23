@@ -1,0 +1,235 @@
+/* --- Estilos Generales --- */
+body {
+  margin: 0;
+  background-color: #f9fafb; /* Fondo suave */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* --- Contenedor Principal del Dashboard --- */
+.dashboard-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Cabecera --- */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #111827;
+}
+
+/* Lado izquierdo del header */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.farm-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.farm-selector label {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+}
+
+.farm-selector select {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Lado derecho del header */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* --- Filtros de Tiempo --- */
+.time-filters {
+  display: flex;
+  background-color: #f3f4f6;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.time-filters button {
+  border: none;
+  background-color: transparent;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #6b7280;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.time-filters button:hover {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.time-filters button.active {
+  background-color: #ffffff;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* --- Botones de Acción Principales --- */
+.action-btn {
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #374151;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.action-btn:hover {
+  background-color: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+/* --- Contenido Principal (Gráfica y KPIs) --- */
+.dashboard-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* La gráfica ocupa el doble que los KPIs */
+  gap: 24px;
+}
+
+/* --- Sección de la Gráfica --- */
+.chart-section {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.chart-header {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.chart-header h2 {
+  margin: 0;
+  color: #6b7280;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.chart-mrr-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.chart-mrr-value span:first-child {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.chart-mrr-value span.positive {
+  color: #10b981; /* verde */
+}
+
+.chart-mrr-value span.negative {
+  color: #ef4444; /* rojo */
+}
+
+/* Selector wrapper */
+.selectors {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.selector label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.selector select {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Calendario */
+.calendar-wrapper {
+  position: relative;
+}
+
+.calendar-input {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #fff;
+  font-size: 14px;
+}
+
+/* KPI Section */
+.kpi-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.kpi-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.kpi-card p {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  color: #111827;
+}
+
+.kpi-card span.positive {
+  color: #10b981;
+}
+
+.kpi-card span.negative {
+  color: #ef4444;
+}

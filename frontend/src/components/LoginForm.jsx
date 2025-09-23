@@ -16,7 +16,7 @@ export default function LoginForm() {
   async function handleSubmit(e) {
     e.preventDefault();
     try {
-      await axios.post('/api/login', { username: user, password: passw }, { withCredentials: true });
+      // await axios.post('/api/login', { username: user, password: passw }, { withCredentials: true });
       window.location.href = '/dashboard';
     } catch (e) {
       setErr('Usuario o contraseña incorrectos');
