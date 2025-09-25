@@ -3,6 +3,7 @@ import axios from 'axios';
 import CountChart from './CountChart.jsx';
 import KpiCarousel from './KpiCarousel.jsx';
 import '../styles/dashboard.css';
+import calendarIcon from '../assets/date_range.svg';
 
 // --- Datos simulados ---
 const mockApiData = {
@@ -53,12 +54,11 @@ export default function Dashboard() {
   const [range, setRange] = useState('7d');
   const [data, setData] = useState({ kpis: {}, chart: [] });
   const [showCalendar, setShowCalendar] = useState(false);
+  const [loading, setLoading] = useState(true); // 1. Estado de carga
 
   useEffect(() => {
-    // Simula API de farms
     async function loadFarms() {
       try {
-        // En producción sería: const res = await axios.get('/api/farms', { withCredentials: true });
         const res = { data: [{ id: 'farm1', name: 'Rancho A' }, { id: 'farm2', name: 'Rancho B' }] };
         setFarms(res.data);
         if (res.data.length) setSelectedFarm(res.data[0].id);
@@ -70,10 +70,31 @@ export default function Dashboard() {
   }, []);
 
   useEffect(() => {
-    if (!selectedFarm) return;
-    // En producción, harías la llamada con axios a /api/plots
-    setData(mockApiData[range]);
-  }, [selectedFarm, range]);
+    if (!selectedFarm) {
+    setLoading(false); // ¡Esta es la línea clave que lo soluciona!
+    return;
+  }
+
+  // Si SÍ hay una granja, procedemos a cargar los datos como antes.
+  async function loadDashboardData() {
+    setLoading(true); 
+    try {
+      await new Promise(resolve => setTimeout(resolve, 500));
+      setData(mockApiData[range]);
+    } catch(e) {
+      console.error("Error al cargar datos del dashboard", e);
+    } finally {
+      setLoading(false); 
+    }
+  }
+  
+  loadDashboardData();
+}, [selectedFarm, range]);
+
+  // 4. Renderizado condicional del indicador de carga
+  if (loading) {
+    return <div className="dashboard-loading">Cargando datos...</div>;
+  }
 
   return (
     <div className="dashboard-container">
@@ -81,7 +102,6 @@ export default function Dashboard() {
         <h1>Dashboard</h1>
       </header>
 
-      {/* KPIs arriba en carrusel */}
       <KpiCarousel kpis={data.kpis} />
 
       <main className="dashboard-main">
@@ -92,7 +112,7 @@ export default function Dashboard() {
               <span>{data.kpis['Total capturas']?.value || 0}</span>
               <span className={data.kpis['Total capturas']?.change >= 0 ? 'positive' : 'negative'}>
                 {data.kpis['Total capturas']
-                  ? `${data.kpis['Total capturas'].change > 0 ? '▲' : '▼'} ${data.kpis['Total capturas'].change}%`
+                  ? `${data.kpis['Total capturas'].change > 0 ? '▲' : '▼'} ${Math.abs(data.kpis['Total capturas'].change)}%`
                   : ''}
               </span>
             </div>
@@ -102,7 +122,6 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* Selectores a la derecha de la gráfica */}
         <aside className="selectors-right">
           <div className="selector">
             <label>Sembradío:</label>
@@ -121,14 +140,25 @@ export default function Dashboard() {
 
           <div className="calendar-wrapper">
             <button className="action-btn" onClick={() => setShowCalendar(!showCalendar)}>
-              📅 Calendario
+              <img 
+                src={calendarIcon.src} 
+                className="calendar-icon" 
+                alt="Icono de calendario" 
+                width="24" 
+                height="24" 
+              /> 
+              Calendario
             </button>
+            
             {showCalendar && (
-              <input
-                type="date"
-                onChange={(e) => console.log("Fecha seleccionada:", e.target.value)}
-                className="calendar-input"
-              />
+              <label htmlFor="date-picker" className="calendar-label">
+                <input
+                  id="date-picker"
+                  type="date"
+                  onChange={(e) => console.log("Fecha seleccionada:", e.target.value)}
+                  className="calendar-input"
+                />
+              </label>
             )}
           </div>
         </aside>
