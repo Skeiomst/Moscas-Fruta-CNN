@@ -35,13 +35,9 @@ export default function KpiCarousel({ kpis }) {
 
   return (
     <div className="kpi-carousel-container">
-      <button className="carousel-btn left" onClick={() => scroll("left")}>◀</button>
-
       <div className="kpi-carousel" ref={scrollRef}>
         {Object.entries(kpis).map(([label, data]) => renderKpiCard(label, data))}
       </div>
-
-      <button className="carousel-btn right" onClick={() => scroll("right")}>▶</button>
     </div>
   );
 }

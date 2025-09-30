@@ -192,6 +192,31 @@ body {
   position: relative;
 }
 
+.calendar-popup {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 1000;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.minimal-calendar {
+  border: none;
+  background: transparent;
+}
+
+.minimal-calendar .rdrDefinedRangesWrapper {
+  display: none; /* Ocultar rangos predefinidos para minimalismo */
+}
+
+.minimal-calendar .rdrCalendarWrapper {
+  font-size: 12px;
+}
+
 .calendar-input {
   margin-top: 8px;
   padding: 6px 10px;
@@ -200,6 +225,8 @@ body {
   background-color: #fff;
   font-size: 14px;
 }
+
+
 
 /* KPI Section */
 .kpi-section {
