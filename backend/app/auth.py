@@ -4,11 +4,15 @@ from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
 from sqlalchemy.orm import Session
 from datetime import datetime, timedelta, timezone
+from dotenv import load_dotenv
+import os
 from .models import UserInDB
 from .crud import get_user_by_username, verify_password
-from .database import get_db  # Assuming you have database.py with get_db
+from .database import get_db 
 
-SECRET_KEY = "your-secret-key"  # Change this!
+load_dotenv() 
+
+SECRET_KEY = os.getenv("SECRET_KEY")  # Change this!
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 

@@ -3,9 +3,11 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from datetime import timedelta, datetime
+from pydantic import BaseModel
+from typing import Dict
 from ..auth import authenticate_user, create_access_token, get_current_user, ACCESS_TOKEN_EXPIRE_MINUTES
-from ..crud import get_farms_for_user, get_dashboard_data
-from ..models import LoginRequest
+from ..crud import get_farms_for_user, get_dashboard_data, create_count_from_prediction
+from ..models import UserInDB, FarmAccess
 from ..database import get_db
 
 router = APIRouter()
@@ -55,3 +57,33 @@ async def get_dashboard(farm_id: int, range: str = "7d", start: str = None, end:
 
     data = get_dashboard_data(db, farm_id, start_date, end_date)
     return data
+
+# --- MODELO PARA RECIBIR DATOS DE PREDICCIÓN ---
+class PredictionPayload(BaseModel):
+    idtrap: int
+    counted_at: datetime
+    counts: Dict[str, int]
+    source: str = "prediction_script"
+
+
+# --- NUEVO ENDPOINT PARA GUARDAR CONTEOS ---
+@router.post("/counts")
+async def save_prediction_count(payload: PredictionPayload, db: Session = Depends(get_db)):
+    """
+    Endpoint para recibir y guardar los resultados de una predicción de conteo.
+    """
+    try:
+        new_count = create_count_from_prediction(
+            db=db,
+            trap_id=payload.idtrap,
+            counted_at=payload.counted_at,
+            counts=payload.counts,
+            source=payload.source
+        )
+        return {"status": "success", "message": "Count saved successfully", "data": new_count}
+    except Exception as e:
+        # Si algo sale mal, devolvemos un error claro.
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"An error occurred: {str(e)}"
+        )
