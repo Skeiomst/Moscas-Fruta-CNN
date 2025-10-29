@@ -12,7 +12,7 @@ from .database import get_db
 
 load_dotenv() 
 
-SECRET_KEY = os.getenv("SECRET_KEY")  # Change this!
+SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 

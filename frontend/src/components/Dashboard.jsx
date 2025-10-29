@@ -169,6 +169,7 @@ export default function Dashboard() {
     <div className="dashboard-container">
       <header className="dashboard-header">
         <h1>Panel Principal</h1>
+        <p>Tu dashboard personal de conteo de plagas.</p>
       </header>
 
       <KpiCarousel kpis={data.kpis} />
@@ -196,7 +197,7 @@ export default function Dashboard() {
             <label>Sembradío:</label>
             <select value={selectedFarm} onChange={e => setSelectedFarm(e.target.value)}>
               {farms.map(f => (
-                <option key={f.id} value={f.id}>{f.name}</option>
+                <option key={f.idfarms} value={f.idfarms}>{f.name}</option>
               ))}
             </select>
           </div>
@@ -213,8 +214,8 @@ export default function Dashboard() {
                 src={calendarIcon.src} 
                 className="calendar-icon" 
                 alt="Icono de calendario" 
-                width="24" 
-                height="24" 
+                width="20" 
+                height="20" 
               /> 
               Rango de fechas
             </button>
@@ -227,6 +228,7 @@ export default function Dashboard() {
                   moveRangeOnFirstSelection={false}
                   ranges={dateSelection}
                   locale={es}
+                  className="minimal-calendar"
                 />
               </div>
             )}

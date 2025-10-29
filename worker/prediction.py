@@ -9,45 +9,15 @@ ID_TRAMPA = 1
 URL_API = "http://127.0.0.1:8000/api/counts"
 
 imagenes = [
-    "worker/2025-10-01 155203.jpg",
-    "worker/2025-09-30 155203.jpg",
-    "worker/2025-09-30 155203.jpg",
-    "worker/2025-09-29 155203.jpg",
-    "worker/2025-09-28 155203.jpg",
-    "worker/2025-09-27 155203.jpg",
-    "worker/2025-09-19 155203.jpg",
-    "worker/2025-09-18 155203.jpg",
-    "worker/2025-09-17 155203.jpg",
-    "worker/2025-09-16 155203.jpg",
-    "worker/2025-09-15 155203.jpg",
-    "worker/2025-09-14 155203.jpg",
-    "worker/2025-09-13 155203.jpg",
-    "worker/2025-09-12 155203.jpg",
-    "worker/2025-09-11 155203.jpg",
-    "worker/2025-09-10 155203.jpg",
-    "worker/2025-09-10 155203.jpg",
-    "worker/2025-08-30 155203.jpg",
-    "worker/2025-08-30 155203.jpg",
-    "worker/2025-08-29 155203.jpg",
-    "worker/2025-08-28 155203.jpg",
-    "worker/2025-08-27 155203.jpg",
-    "worker/2025-08-19 155203.jpg",
-    "worker/2025-07-18 155203.jpg",
-    "worker/2025-07-17 155203.jpg",
-    "worker/2025-07-16 155203.jpg",
-    "worker/2025-07-15 155203.jpg",
-    "worker/2025-07-14 155203.jpg",
-    "worker/2025-07-13 155203.jpg",
-    "worker/2025-07-12 155203.jpg",
-    "worker/2025-07-11 155203.jpg",
-    "worker/2025-07-10 155203.jpg",
-    "worker/2025-07-10 155203.jpg"
+    "./2025-10-06 223503.jpg",
+    "./2025-10-06 223501.jpg",
+    "./2025-10-06 223502.jpg"
 ]
 
-model = YOLO(ruta_modelo)
 
 def procesar_imagen_parallel(ruta_imagen: str):
     """Procesa una sola imagen usando el modelo ya cargado."""
+    model = YOLO(ruta_modelo)
     nombre_archivo = os.path.basename(ruta_imagen)
     fecha = validar_y_parsear_datetime(nombre_archivo)
 

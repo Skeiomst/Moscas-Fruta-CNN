@@ -17,13 +17,14 @@ export default function KpiCarousel({ kpis }) {
   const renderKpiCard = (label, data) => {
     return (
       <div className="kpi-card" key={label}>
+        <span className="kpi-ellipsis">...</span>
         <h3>{label}</h3>
         <p className="kpi-value">{data.value}</p>
 
         {/* Cambio porcentual (solo para capturas/promedio) */}
         {typeof data.change !== "undefined" && (
           <span className={data.change >= 0 ? "positive" : "negative"}>
-            {data.change > 0 ? "▲" : "▼"} {data.change}%
+            {data.change > 0 ? "▲" : "▼"} {Math.abs(data.change)}%
           </span>
         )}
 
