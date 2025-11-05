@@ -24,3 +24,7 @@ pnpm-debug.log*
 .idea/
 
 .vscode/
+
+__pycache__/
+
+*.jpg

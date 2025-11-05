@@ -11,6 +11,11 @@ Este proyecto consiste en un sistema de conteo de moscas de la fruta utilizando 
 2. Instalar las dependencias: `npm install`
 3. Iniciar el servidor: `npm run dev`
 
+### Backend
+1. Ir al directorio: `cd backend`
+2. Instalar las dependencias: `pip install -r requirements.txt`
+3. Iniciar el servidor: `uvicorn app.main:app --reload`
+
 ## Estructura del proyecto
 ### frontend
 

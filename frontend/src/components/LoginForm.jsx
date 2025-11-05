@@ -15,11 +15,35 @@ export default function LoginForm() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setErr(''); // Limpia errores previos
+
+    // El endpoint de FastAPI espera datos de formulario, no JSON.
+    // Usamos URLSearchParams para formatearlos correctamente.
+    const formData = new URLSearchParams();
+    formData.append('username', user);
+    formData.append('password', passw);
+
     try {
-      // await axios.post('/api/login', { username: user, password: passw }, { withCredentials: true });
+      const response = await axios.post('http://127.0.0.1:8000/api/login', formData, {
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+      });
+
+      // Si el login es exitoso, guardamos el token en localStorage
+      const { access_token } = response.data;
+      localStorage.setItem('authToken', access_token);
+
+      // Y redirigimos al dashboard
       window.location.href = '/dashboard';
-    } catch (e) {
-      setErr('Usuario o contraseña incorrectos');
+
+    } catch (error) {
+      if (error.response && error.response.status === 401) {
+        setErr('Usuario o contraseña incorrectos');
+      } else {
+        setErr('Ocurrió un error al conectar con el servidor.');
+      }
+      console.error('Login error:', error);
     }
   }
 

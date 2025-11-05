@@ -1,63 +1,101 @@
+/* --- Contenedor del Carrusel --- */
 .kpi-carousel-container {
   display: flex;
   align-items: center;
-  margin: 20px 0;
   position: relative;
+  width: 100%; /* Ocupa todo el ancho */
+  margin-bottom: 24px; /* Espacio antes del gráfico */
 }
 
 .kpi-carousel {
   display: flex;
   gap: 16px;
-  overflow-x: auto;
+  overflow-x: auto; /* Permite scroll horizontal */
   scroll-behavior: smooth;
-  padding: 10px;
+  padding: 10px 0; /* Padding vertical para la sombra/hover */
   scrollbar-width: none; /* Firefox */
+  /* Ajuste para que el scroll no corte el inicio/fin */
+  width: 100%;
 }
 
 .kpi-carousel::-webkit-scrollbar {
   display: none; /* Chrome/Safari */
 }
 
+/* --- NUEVO ESTILO DE KPI CARD (Dark Mode) --- */
 .kpi-card {
-  min-width: 180px;
-  flex: 0 0 auto;
-  background: white;
-  border-radius: 12px;
-  padding: 16px;
-  text-align: center;
-  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease;
+  min-width: 220px;
+  flex: 1 0 auto; /* Permite que crezca pero no se encoja */
+  background: #1e1e1e; /* Fondo de tarjeta oscuro */
+  border-radius: 12px; /* Esquinas redondeadas */
+  padding: 20px;
+  border: 1px solid #333; /* Borde sutil */
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  text-align: left; /* Alineado a la izquierda */
+  position: relative;
+  box-shadow: none; /* Quitar sombra antigua */
 }
 
 .kpi-card:hover {
   transform: translateY(-4px);
+  border-color: #555;
 }
 
-.kpi-value {
+/* (Nuevo) Ellipsis decorativo */
+.kpi-ellipsis {
+  position: absolute;
+  top: 10px;
+  right: 20px;
   font-size: 1.5rem;
+  line-height: 1;
+  color: #777;
+  cursor: pointer;
   font-weight: bold;
 }
 
+/* (Actualizado) Título/Label del KPI */
+.kpi-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem; /* Más pequeño */
+  color: #a0a0a0; /* Grisáceo, como en el target */
+  font-weight: 500;
+  text-transform: capitalize; /* "Moscas contadas" -> "Moscas Contadas" */
+}
+
+/* (Actualizado) Valor del KPI */
+.kpi-value {
+  font-size: 2rem; /* Más grande */
+  font-weight: 600;
+  color: #ffffff; /* Blanco */
+  margin-bottom: 8px; /* Espacio antes del % */
+}
+
+/* (Actualizado) Colores de cambio */
 .positive {
-  color: green;
+  color: #10b981; /* Verde (como en target) */
   font-weight: bold;
+  font-size: 0.9rem;
 }
 
 .negative {
-  color: red;
+  color: #ef4444; /* Rojo (como en target) */
   font-weight: bold;
+  font-size: 0.9rem;
 }
 
+/* (Actualizado) Fecha Min/Max */
 .kpi-date {
   display: block;
   margin-top: 6px;
   font-size: 0.8rem;
-  color: #666;
+  color: #777; /* Gris más oscuro */
 }
 
+/* (Opcional) Botones de scroll si los añades */
 .carousel-btn {
-  background: #fff;
-  border: none;
+  background: #333;
+  color: #e0e0e0;
+  border: 1px solid #555;
   font-size: 1.2rem;
   cursor: pointer;
   padding: 8px;
@@ -65,8 +103,9 @@
   border-radius: 50%;
   box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
   transition: background 0.2s ease;
+  z-index: 10;
 }
 
 .carousel-btn:hover {
-  background: #f0f0f0;
+  background: #444;
 }
